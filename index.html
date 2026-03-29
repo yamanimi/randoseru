@@ -111,6 +111,23 @@
       border-color: #94b8ff;
     }
 
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 0.96rem;
+      color: var(--text);
+      background: #fff;
+      resize: vertical;
+      min-height: 92px;
+    }
+
+    textarea:focus {
+      outline: 2px solid #dce9ff;
+      border-color: #94b8ff;
+    }
+
     .question {
       border: 1px solid #e6edf5;
       border-radius: 12px;
@@ -157,6 +174,101 @@
       margin-top: 14px;
       display: grid;
       gap: 10px;
+    }
+
+    .extra-box {
+      border: 1px solid #e6edf5;
+      border-radius: 12px;
+      padding: 10px;
+      margin-top: 8px;
+      background: #fcfdff;
+    }
+
+    .extra-title {
+      margin: 0 0 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .check-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      background: #fff;
+      min-height: 48px;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-right: 10px;
+      accent-color: var(--accent);
+      flex: none;
+    }
+
+    .photo-hint {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+
+    input[type="file"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 10px;
+      background: #fff;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .photo-types {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .photo-preview {
+      border: 1px solid #d9e5f6;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .photo-preview img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      max-height: 320px;
+    }
+
+    .detail {
+      margin-top: 8px;
+      padding: 9px 10px;
+      background: #f9fbff;
+      border: 1px solid #dde8fa;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .comment-box {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #d8e8ff;
+      background: #f3f8ff;
+      font-size: 0.93rem;
+      line-height: 1.6;
     }
 
     button {
@@ -255,6 +367,40 @@
           </div>
 
           <div id="questionsA"></div>
+
+          <div class="extra-box">
+            <h3 class="extra-title">写真（任意）</h3>
+            <p class="photo-hint">顔が映らないように撮影してください。写真はブラウザ内だけで表示され、外部へ送信されません。</p>
+            <input id="photoA" type="file" accept="image/*">
+            <div class="photo-types">
+              <label class="option"><input type="radio" name="photoTypeA" value="正面"><span>正面</span></label>
+              <label class="option"><input type="radio" name="photoTypeA" value="横"><span>横</span></label>
+              <label class="option"><input type="radio" name="photoTypeA" value="後ろ"><span>後ろ</span></label>
+            </div>
+            <div class="photo-preview" id="previewWrapA" hidden>
+              <img id="previewA" alt="ランドセルAの写真プレビュー">
+            </div>
+          </div>
+
+          <div class="extra-box">
+            <h3 class="extra-title">写真を見ながらの補助入力（任意）</h3>
+            <div id="photoChecksA"></div>
+          </div>
+
+          <div class="extra-box">
+            <h3 class="extra-title">メモ（任意）</h3>
+            <textarea id="memoA" placeholder="例：&#10;・背中少し浮いてた&#10;・本人は軽いって言ってた&#10;・見た目めっちゃ好き"></textarea>
+          </div>
+
+          <div class="extra-box">
+            <h3 class="extra-title">気づいた点（任意）</h3>
+            <div class="check-list">
+              <label class="check-item"><input type="checkbox" name="extraA" value="背中に隙間あり"><span>背中に隙間あり</span></label>
+              <label class="check-item"><input type="checkbox" name="extraA" value="少し重そうだった"><span>少し重そうだった</span></label>
+              <label class="check-item"><input type="checkbox" name="extraA" value="本人ノーコメント"><span>本人ノーコメント</span></label>
+              <label class="check-item"><input type="checkbox" name="extraA" value="見た目気に入ってた"><span>見た目気に入ってた</span></label>
+            </div>
+          </div>
         </article>
 
         <article class="bag-card">
@@ -265,6 +411,40 @@
           </div>
 
           <div id="questionsB"></div>
+
+          <div class="extra-box">
+            <h3 class="extra-title">写真（任意）</h3>
+            <p class="photo-hint">顔が映らないように撮影してください。写真はブラウザ内だけで表示され、外部へ送信されません。</p>
+            <input id="photoB" type="file" accept="image/*">
+            <div class="photo-types">
+              <label class="option"><input type="radio" name="photoTypeB" value="正面"><span>正面</span></label>
+              <label class="option"><input type="radio" name="photoTypeB" value="横"><span>横</span></label>
+              <label class="option"><input type="radio" name="photoTypeB" value="後ろ"><span>後ろ</span></label>
+            </div>
+            <div class="photo-preview" id="previewWrapB" hidden>
+              <img id="previewB" alt="ランドセルBの写真プレビュー">
+            </div>
+          </div>
+
+          <div class="extra-box">
+            <h3 class="extra-title">写真を見ながらの補助入力（任意）</h3>
+            <div id="photoChecksB"></div>
+          </div>
+
+          <div class="extra-box">
+            <h3 class="extra-title">メモ（任意）</h3>
+            <textarea id="memoB" placeholder="例：&#10;・背中少し浮いてた&#10;・本人は軽いって言ってた&#10;・見た目めっちゃ好き"></textarea>
+          </div>
+
+          <div class="extra-box">
+            <h3 class="extra-title">気づいた点（任意）</h3>
+            <div class="check-list">
+              <label class="check-item"><input type="checkbox" name="extraB" value="背中に隙間あり"><span>背中に隙間あり</span></label>
+              <label class="check-item"><input type="checkbox" name="extraB" value="少し重そうだった"><span>少し重そうだった</span></label>
+              <label class="check-item"><input type="checkbox" name="extraB" value="本人ノーコメント"><span>本人ノーコメント</span></label>
+              <label class="check-item"><input type="checkbox" name="extraB" value="見た目気に入ってた"><span>見た目気に入ってた</span></label>
+            </div>
+          </div>
         </article>
       </section>
 
@@ -337,9 +517,51 @@
 
     const questionsA = document.getElementById("questionsA");
     const questionsB = document.getElementById("questionsB");
+    const photoChecksA = document.getElementById("photoChecksA");
+    const photoChecksB = document.getElementById("photoChecksB");
     const calcBtn = document.getElementById("calcBtn");
     const resetBtn = document.getElementById("resetBtn");
     const resultArea = document.getElementById("result");
+    const photoUrls = { A: "", B: "" };
+
+    const photoCheckDefs = [
+      {
+        key: "gap",
+        label: "1. 背中との隙間",
+        options: [
+          { text: "なし", value: "none" },
+          { text: "少しあり", value: "slight" },
+          { text: "あり", value: "much" }
+        ]
+      },
+      {
+        key: "balance",
+        label: "2. 重心位置",
+        options: [
+          { text: "高い", value: "high" },
+          { text: "普通", value: "normal" },
+          { text: "低い", value: "low" }
+        ]
+      },
+      {
+        key: "beltLine",
+        label: "3. 肩ベルトの沿い方",
+        options: [
+          { text: "沿う", value: "fit" },
+          { text: "少し浮く", value: "slight" },
+          { text: "浮く", value: "float" }
+        ]
+      },
+      {
+        key: "posture",
+        label: "4. 姿勢",
+        options: [
+          { text: "自然", value: "natural" },
+          { text: "少し前傾", value: "slight" },
+          { text: "前傾強め", value: "strong" }
+        ]
+      }
+    ];
 
     function renderQuestions(targetEl, prefix) {
       questionDefs.forEach((q, qi) => {
@@ -356,6 +578,31 @@
           row.className = "option";
           row.innerHTML = `
             <input type="radio" name="${prefix}_${q.key}" id="${id}" value="${opt.score}">
+            <span>${opt.text}</span>
+          `;
+          optionWrap.appendChild(row);
+        });
+
+        box.appendChild(optionWrap);
+        targetEl.appendChild(box);
+      });
+    }
+
+    function renderPhotoChecks(targetEl, prefix) {
+      photoCheckDefs.forEach((q) => {
+        const box = document.createElement("fieldset");
+        box.className = "question";
+        box.innerHTML = `<legend class="q-title">${q.label}</legend>`;
+
+        const optionWrap = document.createElement("div");
+        optionWrap.className = "options";
+
+        q.options.forEach((opt, oi) => {
+          const id = `${prefix}_photo_${q.key}_${oi}`;
+          const row = document.createElement("label");
+          row.className = "option";
+          row.innerHTML = `
+            <input type="radio" name="${prefix}_photo_${q.key}" id="${id}" value="${opt.value}">
             <span>${opt.text}</span>
           `;
           optionWrap.appendChild(row);
@@ -385,11 +632,128 @@
       return { text: "フィット注意", cls: "bad" };
     }
 
+    function getExtras(prefix) {
+      const checked = Array.from(document.querySelectorAll(`input[name="extra${prefix}"]:checked`))
+        .map((el) => el.value);
+      const memo = document.getElementById(`memo${prefix}`).value.trim();
+      return { checked, memo };
+    }
+
+    function getPhotoSupport(prefix) {
+      const checks = {};
+      let selectedCount = 0;
+
+      photoCheckDefs.forEach((q) => {
+        const selected = document.querySelector(`input[name="${prefix}_photo_${q.key}"]:checked`);
+        checks[q.key] = selected ? selected.value : "";
+        if (selected) selectedCount += 1;
+      });
+
+      const photoType = document.querySelector(`input[name="photoType${prefix}"]:checked`);
+      const photoInput = document.getElementById(`photo${prefix}`);
+      const hasPhoto = Boolean(photoInput.files && photoInput.files[0]);
+      const previewImg = document.getElementById(`preview${prefix}`);
+
+      return {
+        hasPhoto,
+        type: photoType ? photoType.value : "",
+        selectedCount,
+        checks,
+        previewSrc: hasPhoto ? previewImg.src : ""
+      };
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function formatMultiline(value) {
+      return escapeHtml(value).replace(/\n/g, "<br>");
+    }
+
+    function generatePhotoComment(photoData) {
+      const messages = [];
+      const { checks } = photoData;
+
+      if (!photoData.hasPhoto && photoData.selectedCount === 0) {
+        return "写真と補助入力は未登録です。必要に応じて追加して比較してください。";
+      }
+
+      if (photoData.type) {
+        messages.push(`${photoData.type}写真をもとに確認しました。`);
+      } else if (photoData.hasPhoto) {
+        messages.push("登録写真をもとに確認しました。");
+      } else {
+        messages.push("写真は未登録ですが、補助入力からコメントを作成しています。");
+      }
+
+      if (checks.gap === "none") messages.push("背中との隙間が少なく、比較的フィットして見えます。");
+      if (checks.gap === "slight") messages.push("背中との隙間が少し見えるため、ベルト調整で安定しやすくなります。");
+      if (checks.gap === "much") messages.push("背中との隙間が見えるため、背あて形状やサイズの再確認がおすすめです。");
+
+      if (checks.balance === "high") messages.push("重心は高めで、肩まわりの収まりは良好に見えます。");
+      if (checks.balance === "normal") messages.push("重心位置は標準的に見えます。");
+      if (checks.balance === "low") messages.push("重心がやや低めに見えるため、ベルトの再調整がおすすめです。");
+
+      if (checks.beltLine === "fit") messages.push("肩ベルトはしっかり沿っていて、負担は少なそうです。");
+      if (checks.beltLine === "slight") messages.push("肩ベルトが少し浮いて見えるため、長さと締め具合を見直すと安心です。");
+      if (checks.beltLine === "float") messages.push("肩ベルトの浮きが見えるため、別モデルとの比較も検討しやすい状態です。");
+
+      if (checks.posture === "natural") messages.push("姿勢は自然で、歩行時のバランスは良好に見えます。");
+      if (checks.posture === "slight") messages.push("姿勢が少し前傾気味に見えるため、再調整で様子を見るのがおすすめです。");
+      if (checks.posture === "strong") messages.push("姿勢が前傾気味に見えるため、別モデルとの比較もおすすめです。");
+
+      return messages.join(" ");
+    }
+
+    function setPhotoPreview(prefix) {
+      const input = document.getElementById(`photo${prefix}`);
+      const wrap = document.getElementById(`previewWrap${prefix}`);
+      const img = document.getElementById(`preview${prefix}`);
+
+      if (photoUrls[prefix]) {
+        URL.revokeObjectURL(photoUrls[prefix]);
+        photoUrls[prefix] = "";
+      }
+
+      if (input.files && input.files[0]) {
+        const blobUrl = URL.createObjectURL(input.files[0]);
+        photoUrls[prefix] = blobUrl;
+        img.src = blobUrl;
+        wrap.hidden = false;
+      } else {
+        img.removeAttribute("src");
+        wrap.hidden = true;
+      }
+    }
+
+    function resetPhotoPreview(prefix) {
+      const wrap = document.getElementById(`previewWrap${prefix}`);
+      const img = document.getElementById(`preview${prefix}`);
+      if (photoUrls[prefix]) {
+        URL.revokeObjectURL(photoUrls[prefix]);
+        photoUrls[prefix] = "";
+      }
+      img.removeAttribute("src");
+      wrap.hidden = true;
+    }
+
     function displayResult() {
       const nameA = document.getElementById("nameA").value.trim() || "ランドセルA";
       const nameB = document.getElementById("nameB").value.trim() || "ランドセルB";
       const scoreA = getScore("A");
       const scoreB = getScore("B");
+      const extraA = getExtras("A");
+      const extraB = getExtras("B");
+      const photoA = getPhotoSupport("A");
+      const photoB = getPhotoSupport("B");
+      const photoCommentA = generatePhotoComment(photoA);
+      const photoCommentB = generatePhotoComment(photoB);
 
       if (scoreA.count < questionDefs.length || scoreB.count < questionDefs.length) {
         alert("A・Bそれぞれ5項目すべてを選択してください。");
@@ -408,13 +772,32 @@
         winnerText = "どちらも良好 or 要再確認（同点）です。";
       }
 
+      const safeNameA = escapeHtml(nameA);
+      const safeNameB = escapeHtml(nameB);
+      const safeWinner = escapeHtml(winnerText);
+      const checkA = extraA.checked.length ? extraA.checked.map(escapeHtml).join(" / ") : "なし";
+      const checkB = extraB.checked.length ? extraB.checked.map(escapeHtml).join(" / ") : "なし";
+      const photoTypeA = photoA.type ? `（${escapeHtml(photoA.type)}）` : "";
+      const photoTypeB = photoB.type ? `（${escapeHtml(photoB.type)}）` : "";
+
       resultArea.innerHTML = `
         <h2>結果</h2>
-        <p class="score-line">${nameA}：${scoreA.total}点 <span class="status ${statusA.cls}">${statusA.text}</span></p>
-        <p class="score-line">${nameB}：${scoreB.total}点 <span class="status ${statusB.cls}">${statusB.text}</span></p>
-        <p class="winner">${winnerText}</p>
+        <p class="score-line">${safeNameA}：${scoreA.total}点 <span class="status ${statusA.cls}">${statusA.text}</span></p>
+        <div class="detail">写真：${photoA.hasPhoto ? "あり" : "なし"}${photoTypeA}</div>
+        ${photoA.hasPhoto ? `<div class="detail"><img src="${photoA.previewSrc}" alt="${safeNameA}の写真" style="width:100%;height:auto;border-radius:8px;"></div>` : ""}
+        <div class="comment-box">写真コメント：${escapeHtml(photoCommentA)}</div>
+        <div class="detail">チェック内容：${checkA}</div>
+        <div class="detail">メモ：${extraA.memo ? formatMultiline(extraA.memo) : "なし"}</div>
+        <p class="score-line">${safeNameB}：${scoreB.total}点 <span class="status ${statusB.cls}">${statusB.text}</span></p>
+        <div class="detail">写真：${photoB.hasPhoto ? "あり" : "なし"}${photoTypeB}</div>
+        ${photoB.hasPhoto ? `<div class="detail"><img src="${photoB.previewSrc}" alt="${safeNameB}の写真" style="width:100%;height:auto;border-radius:8px;"></div>` : ""}
+        <div class="comment-box">写真コメント：${escapeHtml(photoCommentB)}</div>
+        <div class="detail">チェック内容：${checkB}</div>
+        <div class="detail">メモ：${extraB.memo ? formatMultiline(extraB.memo) : "なし"}</div>
+        <p class="winner">${safeWinner}</p>
         <div class="notes">
           <div>スクリーンショットで保存してください。</div>
+          <div>写真はブラウザ内だけで扱い、外部へ送信しません。</div>
           <div>これは医療診断ではなく参考チェックです。</div>
         </div>
       `;
@@ -430,6 +813,7 @@
         <p class="winner">チェック後に結果が表示されます。</p>
         <div class="notes">
           <div>スクリーンショットで保存してください。</div>
+          <div>写真はブラウザ内だけで扱い、外部へ送信しません。</div>
           <div>これは医療診断ではなく参考チェックです。</div>
         </div>
       `;
@@ -437,9 +821,17 @@
 
     renderQuestions(questionsA, "A");
     renderQuestions(questionsB, "B");
+    renderPhotoChecks(photoChecksA, "A");
+    renderPhotoChecks(photoChecksB, "B");
+    document.getElementById("photoA").addEventListener("change", () => setPhotoPreview("A"));
+    document.getElementById("photoB").addEventListener("change", () => setPhotoPreview("B"));
     calcBtn.addEventListener("click", displayResult);
     resetBtn.addEventListener("click", () => {
-      setTimeout(resetResult, 0);
+      setTimeout(() => {
+        resetPhotoPreview("A");
+        resetPhotoPreview("B");
+        resetResult();
+      }, 0);
     });
   </script>
 </body>
