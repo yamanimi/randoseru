@@ -251,16 +251,6 @@
       max-height: 320px;
     }
 
-    .detail {
-      margin-top: 8px;
-      padding: 9px 10px;
-      background: #f9fbff;
-      border: 1px solid #dde8fa;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      line-height: 1.5;
-    }
-
     .comment-box {
       margin-top: 8px;
       padding: 10px;
@@ -357,22 +347,6 @@
       border: 1px dashed #cdd8e6;
       border-radius: 10px;
       padding: 10px;
-    }
-
-    .result-photo {
-      margin-top: 8px;
-      border: 1px solid #dae6f7;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #fff;
-    }
-
-    .result-photo img {
-      width: 100%;
-      height: auto;
-      max-height: 340px;
-      object-fit: cover;
-      display: block;
     }
 
     @media (min-width: 800px) {
@@ -667,19 +641,6 @@
       return lines.slice(0, 3).join(" ");
     }
 
-    function generateCheckComment(check) {
-      const low = [];
-      if (check.answers.fit === 0) low.push("背中のフィット感");
-      if (check.answers.belt === 0) low.push("肩ベルト");
-      if (check.answers.walk === 0) low.push("歩いたとき");
-      if (check.answers.reaction === 0) low.push("本人の反応");
-
-      if (check.total >= 7) return "親の目視チェックでは全体的にフィット良好です。";
-      if (check.total >= 4) return "部分的に調整余地があります。ベルト長さや位置を再確認してください。";
-      if (low.length) return `${low.join("・")}に注意が必要です。再試着や別モデル比較をおすすめします。`;
-      return "再調整をしながら、背負い心地を丁寧に確認してください。";
-    }
-
     function generateOverallComment(score, photoComment) {
       if (score >= 7) return `総合的にフィット感は良好です。${photoComment}`;
       if (score >= 4) return `調整次第で改善が期待できます。${photoComment}`;
@@ -724,10 +685,9 @@
       const check = getChecklist(prefix);
       const photo = getPhotoObs(prefix);
       const photoComment = generatePhotoComment(photo);
-      const checkComment = generateCheckComment(check);
       const overallComment = generateOverallComment(check.total, photoComment);
       const state = getState(check.total);
-      return { name, memo, check, photo, photoComment, checkComment, overallComment, state };
+      return { name, memo, check, photoComment, overallComment, state };
     }
 
     function displayResult() {
@@ -752,20 +712,16 @@
         <section class="bag-result">
           <p class="score-line"><strong>${safeA}</strong></p>
           <p class="score-line score-main">合計点：${bagA.check.total} / 8 <span class="status ${bagA.state.cls}">${bagA.state.text}</span></p>
-          ${bagA.photo.hasPhoto ? `<div class="result-photo"><img src="${bagA.photo.previewSrc}" alt="${safeA}の横向き写真"></div>` : ""}
           <div class="comment-box"><strong>写真コメント：</strong>${escapeHtml(bagA.photoComment)}</div>
-          <div class="comment-box"><strong>チェック結果コメント：</strong>${escapeHtml(bagA.checkComment)}</div>
-          <div class="detail"><strong>メモ：</strong>${bagA.memo ? formatMultiline(bagA.memo) : "なし"}</div>
+          <div class="comment-box"><strong>メモ：</strong>${bagA.memo ? formatMultiline(bagA.memo) : "なし"}</div>
           <div class="comment-box"><strong>総合コメント：</strong>${escapeHtml(bagA.overallComment)}</div>
         </section>
 
         <section class="bag-result">
           <p class="score-line"><strong>${safeB}</strong></p>
           <p class="score-line score-main">合計点：${bagB.check.total} / 8 <span class="status ${bagB.state.cls}">${bagB.state.text}</span></p>
-          ${bagB.photo.hasPhoto ? `<div class="result-photo"><img src="${bagB.photo.previewSrc}" alt="${safeB}の横向き写真"></div>` : ""}
           <div class="comment-box"><strong>写真コメント：</strong>${escapeHtml(bagB.photoComment)}</div>
-          <div class="comment-box"><strong>チェック結果コメント：</strong>${escapeHtml(bagB.checkComment)}</div>
-          <div class="detail"><strong>メモ：</strong>${bagB.memo ? formatMultiline(bagB.memo) : "なし"}</div>
+          <div class="comment-box"><strong>メモ：</strong>${bagB.memo ? formatMultiline(bagB.memo) : "なし"}</div>
           <div class="comment-box"><strong>総合コメント：</strong>${escapeHtml(bagB.overallComment)}</div>
         </section>
 
